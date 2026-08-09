@@ -7,6 +7,8 @@
     <title>Quiz Futebol - Quem Quer Ser Milionário</title>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome (icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Confetti Library -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <style>
@@ -22,7 +24,7 @@
         }
 
         body {
-            background: radial-gradient(circle at center, #2c3e50 0%, #000000 100%), url('https://images.pexels.com/photos/46798/the-ball-stadion-football-the-pitch-46798.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1?auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+            background: radial-gradient(circle at center, #2c3e50 0%, #000000 100%), url('https://images.pexels.com/photos/46798/the-ball-stadion-football-the-pitch-46798.jpeg?auto=compress&cs=tinysrgb&w=1350&q=80') no-repeat center center fixed;
             background-blend-mode: overlay;
             background-size: cover;
             color: var(--text-light);
@@ -153,7 +155,8 @@
         }
 
         /* Buttons */
-        #proxima {
+        #proxima,
+        #jogar-novamente {
             background: linear-gradient(135deg, var(--accent-gold) 0%, #f39c12 100%);
             color: #222;
             border: none;
@@ -170,13 +173,15 @@
             letter-spacing: 1px;
         }
 
-        #proxima:hover {
+        #proxima:hover,
+        #jogar-novamente:hover {
             transform: translateY(-2px);
             box-shadow: 0 6px 20px rgba(243, 156, 18, 0.6);
             background: linear-gradient(135deg, #f1c40f 0%, #d35400 100%);
         }
 
-        #proxima:active {
+        #proxima:active,
+        #jogar-novamente:active {
             transform: translateY(1px);
         }
 
@@ -681,7 +686,6 @@
             shuffle(perguntas);
             perguntas = perguntas.slice(0, 20);
             indice = 0;
-            indice = 0;
             score = 0;
 
             // Reset Lifelines
@@ -740,7 +744,7 @@
 
                 // Play Party Sound
                 partyAudio.currentTime = 0;
-                partyAudio.play();
+                partyAudio.play().catch(() => {});
             } else {
                 btn.classList.add('errada');
                 // Show correct one
@@ -776,7 +780,7 @@
                 dispararConfetti();
             } else {
                 // Play Lose Sound
-                loseAudio.play();
+                loseAudio.play().catch(() => {});
                 const premioGanho = score > 0 ? valoresPremios[score - 1] : "0 €";
                 finalDiv.innerHTML = `<h2 style="color: var(--danger-red)">FIM DE JOGO</h2><p>Você acertou ${score} perguntas.</p><p>Prémio: ${premioGanho}</p>`;
             }
@@ -802,7 +806,7 @@
                         <tbody id="leaderboard-body"></tbody>
                     </table>
                 </div>
-                <button id="proxima" onclick="novoJogo()" style="display:inline-block; margin-top:20px;">Jogar Novamente</button>
+                <button id="jogar-novamente" onclick="novoJogo()" style="display:inline-block; margin-top:20px;">Jogar Novamente</button>
             `;
 
             updateLeaderboardDisplay();
@@ -852,17 +856,17 @@
 
             leaderboard.forEach((entry, index) => {
                 const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td>${index + 1}</td>
-                    <td>${entry.name}</td>
-                    <td>${entry.score}</td>
-                    <td>${entry.prize}</td>
-                `;
+                [index + 1, entry.name, entry.score, entry.prize].forEach(value => {
+                    const td = document.createElement('td');
+                    td.textContent = value;
+                    tr.appendChild(td);
+                });
                 tbody.appendChild(tr);
             });
         }
 
         function dispararConfettiAcerto() {
+            if (typeof confetti !== 'function') return;
             confetti({
                 particleCount: 100,
                 spread: 70,
@@ -872,6 +876,7 @@
         }
 
         function dispararConfetti() {
+            if (typeof confetti !== 'function') return;
             var duration = 5 * 1000;
             var animationEnd = Date.now() + duration;
             var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 999 };
