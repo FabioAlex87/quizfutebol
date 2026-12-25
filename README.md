@@ -1,77 +1,61 @@
-Quiz de Futebol: Rumo ao Milhão
-Visão Geral do Projeto
-Esta aplicação web consiste num jogo de trivia interativo focado no universo do futebol. A lógica do jogo emula o formato televisivo "Quem Quer Ser Milionário", adaptado para um ambiente digital. O objetivo é proporcionar uma experiência de entretenimento que testa o conhecimento desportivo do utilizador, mantendo padrões elevados de usabilidade e performance.
+# Quiz Futebol — Rumo aos 32 Milhões
 
-O projeto foi desenvolvido com foco na fiabilidade do código, baixo custo de implementação (tecnologias web standard) e segurança na execução do lado do cliente.
+Aplicação web interativa de trivia sobre futebol inspirada no formato televisivo *"Quem Quer Ser Milionário"*, desenvolvida em HTML5, CSS3 e JavaScript puro (sem frameworks nem dependências externas obrigatórias).
 
-Shutterstock
+## Funcionalidades
 
-Funcionalidades Principais
-Lógica de Progressão: Sistema de perguntas com dificuldade incremental. O jogo termina se o utilizador errar uma resposta ou atingir o prémio máximo (fictício).
+- **80 perguntas verificadas em Português Europeu (PT-PT)** organizadas em **4 categorias** (*Mundial & Euro*, *Liga dos Campeões*, *Futebol Português* e *Lendas & Clubes*) e **3 níveis de dificuldade** (*Fácil*, *Médio* e *Difícil*).
+- **Dois Modos de Jogo:**
+  - **Clássico (20 perguntas):** progressão real de dificuldade (7 fáceis → 7 médias → 6 difíceis), patamares de segurança reais (**1.000 €**, **32.000 €** e **1.000.000 €**), desistência estratégica com confirmação e temporizador opcional de 30 segundos por pergunta.
+  - **Contra-Relógio (60 segundos):** ritmo rápido com bónus de **+3s** por acerto, séries multiplicadoras e penalização de **-5s** por erro.
+- **Ajudas Clássicas de Estúdio:**
+  - **50:50:** elimina duas respostas incorretas ainda visíveis.
+  - **Ajuda do Público:** gráfico de barras animado com votação ponderada pela dificuldade da pergunta (respeitando opções já eliminadas).
+  - **Telefonema a um Amigo:** simulação de chamada a um especialista com pista contextual específica para cada pergunta.
+- **Curiosidade após cada resposta:** breve nota histórica/factual exibida no final de cada jogada.
+- **Áudio sintetizado via Web Audio API:** efeitos sonoros de estúdio (suspense, acerto, patamar de segurança, erro, ajudas e vitória) com controlo de silenciar persistido localmente — sem dependência de ficheiros MP3 externos.
+- **Interface responsiva (Desktop & Mobile):** pirâmide lateral completa em desktop e barra compacta de prémio/patamar com pirâmide expansível em mobile.
+- **Atalhos de teclado:** `A`–`D` ou `1`–`4` para responder, `Enter`/`Espaço` para avançar, `M` para silenciar e `Esc` para fechar janelas.
+- **Quadro de Honra (Top 10):** ranking local separado por modo de jogo (*Clássico* e *Contra-Relógio*).
 
-Ajudas Estratégicas (Lifelines): Implementação de algoritmos para três tipos de ajuda:
+## Arquitetura do Projeto
 
-50:50: Remove duas respostas incorretas aleatoriamente.
+```text
+quizfutebol/
+├── index.html          # Estrutura semântica e ecrãs (Lobby, Jogo, Resultado, Modais)
+├── css/
+│   └── styles.css      # Design system estilo estúdio de TV (responsivo)
+├── data/
+│   └── questions.json  # Base de dados estruturada com as 80 perguntas
+├── js/
+│   ├── questions.js    # Módulo de perguntas (compatível com file:// e Node.js)
+│   ├── game.js         # Motor de jogo puro e testável (QuizEngine)
+│   ├── audio.js        # Sintetizador de efeitos sonoros (Web Audio API)
+│   ├── confetti.js     # Efeitos de confetis em Canvas 2D
+│   └── ui.js           # Controlador de interface, eventos e ranking
+└── tests/
+    └── game.test.js    # Suite de testes automatizados (Node.js)
+```
 
-Ajuda do Público: Simula estatísticas de votação baseadas na probabilidade da resposta correta.
+## Executar Localmente
 
-Telefonema: Simulação de uma dica externa.
+Basta clonar o repositório e abrir o ficheiro `index.html` diretamente no navegador (ou servir com qualquer servidor HTTP local):
 
-Interface Responsiva: Design adaptável a diferentes dispositivos (Desktop, Tablet e Mobile), garantindo consistência visual e funcional.
+```bash
+git clone https://github.com/FabioAlex87/quizfutebol.git
+cd quizfutebol
+# Opcional: servir localmente
+python3 -m http.server 8080
+```
 
-Gestão de Estado: Controlo de pontuação e níveis em tempo real via JavaScript.
+## Executar Testes Automatizados
 
-Arquitetura Técnica
-A stack tecnológica foi selecionada para garantir a máxima compatibilidade entre browsers, facilidade de manutenção e ausência de custos de licenciamento ou servidores backend complexos.
+Requer Node.js 18+:
 
-HTML5: Estruturação semântica do conteúdo.
+```bash
+node --test tests/game.test.js
+```
 
-CSS3: Estilização e layout (Flexbox/Grid), focado na experiência do utilizador (UX).
+## Licença
 
-JavaScript (ES6+): Lógica de negócio, manipulação do DOM e gestão de eventos.
-
-Dados: As perguntas são armazenadas num formato JSON estruturado, permitindo fácil atualização e expansão da base de dados sem alterar o código-fonte principal.
-
-Requisitos de Sistema
-Para executar este projeto localmente, apenas é necessário um navegador web moderno (Google Chrome, Mozilla Firefox, Edge ou Safari). Não existem dependências de instalação de software adicional.
-
-Instalação e Execução
-Siga os passos abaixo para implementar o projeto no seu ambiente local:
-
-Clonar o Repositório:
-
-Bash
-
-git clone https://github.com/o-seu-utilizador/quiz-futebol-milionaria.git
-Aceder ao Diretório:
-
-Bash
-
-cd quiz-futebol-milionaria
-Executar: Abra o ficheiro index.html diretamente no seu navegador de preferência.
-
-Segurança e Qualidade
-Validação: O código segue as melhores práticas de desenvolvimento web, garantindo que não existem injeções de scripts maliciosos.
-
-Performance: O carregamento é imediato devido à ausência de frameworks pesadas, otimizando o consumo de dados do utilizador.
-
-Fiabilidade: A lógica do jogo foi testada para impedir comportamentos inesperados (bugs) durante a utilização das ajudas ou transição de perguntas.
-
-Roteiro de Desenvolvimento (Roadmap)
-Visando a inovação e o crescimento do projeto, estão planeadas as seguintes atualizações futuras:
-
-Integração de API: Conexão a uma API externa de futebol para gerar perguntas baseadas em eventos reais e atualizados.
-
-Modo Multijogador: Implementação de WebSockets para permitir competições em tempo real entre utilizadores.
-
-Sistema de Login e Ranking: Base de dados para persistência de recordes e perfis de utilizador.
-
-Monetização: Espaços preparados na interface para inserção de publicidade programática (Google AdSense) sem intrusão na jogabilidade.
-
-Licença
-Este projeto é distribuído sob a licença MIT. Consulte o ficheiro LICENSE para mais informações.
-
-Contacto e Suporte
-Para questões técnicas ou propostas de parceria, por favor abra uma Issue neste repositório ou contacte o administrador do projeto.
-
-Desenvolvido por Fábio Alexandre Bastos Santos.
+Distribuído sob a licença MIT. Desenvolvido por **Fábio Alexandre Bastos Santos**.
