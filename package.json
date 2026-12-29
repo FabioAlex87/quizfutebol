@@ -1,0 +1,16 @@
+{
+  "name": "quiz-futebol",
+  "version": "2.0.0",
+  "description": "Quiz de Futebol: Rumo aos 32 Milhões — aplicação web 100% local e offline.",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "sync-questions": "node scripts/sync-questions.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}
